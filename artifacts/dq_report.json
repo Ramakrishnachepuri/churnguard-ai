@@ -1,0 +1,132 @@
+{
+  "raw_row_counts": {
+    "customers": 4440,
+    "plans": 4,
+    "subscriptions": 5204,
+    "invoices": 57579,
+    "payments": 61409,
+    "usage_events": 689522,
+    "support_tickets": 19007
+  },
+  "layer_rows": {
+    "raw_usage_rows": 689522,
+    "staging_usage_rows": 687460,
+    "feature_rows": 44945
+  },
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "customers_pk_unique",
+      "layer": "staging",
+      "severity": "error",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "customer_id is unique"
+    },
+    {
+      "name": "fact_keys_not_null",
+      "layer": "staging",
+      "severity": "error",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "foreign keys and event timestamps are populated"
+    },
+    {
+      "name": "payments_reference_invoices",
+      "layer": "staging",
+      "severity": "error",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "every payment attempt belongs to a known invoice"
+    },
+    {
+      "name": "usage_references_customers",
+      "layer": "staging",
+      "severity": "error",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "every usage row belongs to a known customer"
+    },
+    {
+      "name": "amounts_non_negative",
+      "layer": "staging",
+      "severity": "error",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "invoice amounts and MRR are non-negative"
+    },
+    {
+      "name": "subscription_dates_ordered",
+      "layer": "staging",
+      "severity": "error",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "subscriptions never end before they start"
+    },
+    {
+      "name": "usage_after_signup",
+      "layer": "staging",
+      "severity": "warn",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "no usage recorded in weeks that ended before the customer signed up"
+    },
+    {
+      "name": "contact_email_missing_rate",
+      "layer": "staging",
+      "severity": "warn",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "fewer than 5% of customers are missing a contact email"
+    },
+    {
+      "name": "usage_duplicates_removed",
+      "layer": "staging",
+      "severity": "error",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "staging usage has one row per customer/week/event type"
+    },
+    {
+      "name": "ticket_categories_clean",
+      "layer": "staging",
+      "severity": "error",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "ticket categories are normalised to the known set"
+    },
+    {
+      "name": "features_grain_unique",
+      "layer": "features",
+      "severity": "error",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "one feature row per snapshot and customer"
+    },
+    {
+      "name": "features_point_in_time",
+      "layer": "features",
+      "severity": "error",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "no feature uses activity from an incomplete or future week"
+    },
+    {
+      "name": "features_non_negative",
+      "layer": "features",
+      "severity": "error",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "counts are non-negative, windows are nested and every row has MRR"
+    },
+    {
+      "name": "label_rate_sane",
+      "layer": "features",
+      "severity": "warn",
+      "failing_rows": 0,
+      "passed": true,
+      "description": "monthly churn label rate stays between 0.5% and 25% for every snapshot"
+    }
+  ]
+}
