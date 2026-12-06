@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Generated data and artifacts (reproducible with `make data train`)
+data/
+artifacts/*
+!artifacts/metrics.json
+!artifacts/dq_report.json
+*.duckdb
+*.duckdb.wal
+
+# Secrets
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
